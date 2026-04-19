@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>U.E. Valls - Temporada 1947-48</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+.header{
+  background: linear-gradient(90deg, #111, #444);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 20px;
+}
+
+</style>
+
+header {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: auto;
+}
+
+.jornada {
+  background: white;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+a {
+  color: blue;
+  text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<button onclick="mostrarForm()">➕ Afegir jornada</button>
+<button onclick="resetJornades()">🔄 Reset jornades</button>
+<div style="margin-top:20px;">
+  <input id="numEliminar" type="number" placeholder="Número de jornada a esborrar">
+  <button onclick="eliminarJornada()">🗑️ Esborrar jornada</button>
+</div>
+
+<div id="formJornada" style="display:none; margin:20px;">
+  <textarea id="textJornada" rows="10" cols="50" placeholder="Enganxa aquí resultats, classificació i resum..."></textarea>
+  <br>
+  <button onclick="guardarJornada()">Guardar jornada</button>
+</div>
+
+<div id="llistaJornades"></div>
+
+<header class="header">
+  <h1>⚽ Xexu Valls</h1>
+  <p>Temporada 1947-1948</p>
+</header>
+
+<div class="container">
+
+<div class="jornada">
+  <h2>📅 Jornada 1 (27-09-1947)</h2>
+
+  <h3>🏟️ Resultats</h3>
+  <ul>
+    <li>Valls 3–1 Cervera</li>
+    <li>Olot 2–2 Villanueva</li>
+    <li>Manresa 4–1 Horta</li>
+    <li>Europa 0–0 Mataró</li>
+    <li>Vilafranca 2–2 Figueres</li>
+    <li>Tàrrega 3–1 Palafrugell</li>
+    <li>La Bisbal 1–1 Vic</li>
+  </ul>
+
+  <h3>📊 Classificació</h3>
+<table>
+  <tr>
+    <th>Pos</th>
+    <th>Equip</th>
+    <th>Punts</th>
+  </tr>
+
+  <tr><td>1</td><td>Manresa</td><td>2</td></tr>
+  <tr><td>2</td><td>Valls</td><td>2</td></tr>
+  <tr><td>3</td><td>Tàrrega</td><td>2</td></tr>
+  <tr><td>4</td><td>Villanueva</td><td>1</td></tr>
+  <tr><td>5</td><td>Figueres</td><td>1</td></tr>
+  <tr><td>6</td><td>Vic</td><td>1</td></tr>
+  <tr><td>7</td><td>Mataró</td><td>1</td></tr>
+  <tr><td>8</td><td>Olot</td><td>1</td></tr>
+  <tr><td>9</td><td>Vilafranca</td><td>1</td></tr>
+  <tr><td>10</td><td>La Bisbal</td><td>1</td></tr>
+  <tr><td>11</td><td>Europa</td><td>1</td></tr>
+  <tr><td>12</td><td>Palafrugell</td><td>0</td></tr>
+  <tr><td>13</td><td>Cervera</td><td>0</td></tr>
+  <tr><td>14</td><td>Horta</td><td>0</td></tr>
+</table>
+  <p><b>Valls 3 – Cervera 1</b></p>
+  <p>Gran remuntada del Valls després d’un inici complicat.</p>
+
+  <a href="pagina2.html">📝 Llegir crònica completa</a>
+</div>
+<script>
+
+ function mostrarForm(){
+  document.getElementById("formJornada").style.display = "block";
+}
+
+
+function guardarJornada(){
+  let text = document.getElementById("textJornada").value;
+
+  if(text.trim() == ""){
+    alert("Escriu alguna cosa");
+    return;
+  }
+
+  let jornades = JSON.parse(localStorage.getItem("jornades") || "[]");
+
+  jornades.push(formatJornada(text));
+
+  localStorage.setItem("jornades", JSON.stringify(jornades));
+
+  document.getElementById("textJornada").value = "";
+
+  mostrarJornades();
+}
+
+function mostrarJornades(){
+  let jornades = JSON.parse(localStorage.getItem("jornades") || "[]");
+
+  let html = "";
+
+  for(let i=0; i<jornades.length; i++){
+    html += "<div class='jornada'>";
+    html += "<h2>📅 Jornada " + (i+2) + "</h2>";
+    html += jornades[i];
+    html += "</div>";
+  }
+
+  document.getElementById("llistaJornades").innerHTML = html;
+}
+
+function eliminarJornada(){
+  let num = document.getElementById("numEliminar").value;
+
+  let jornades = JSON.parse(localStorage.getItem("jornades") || "[]");
+
+  let index = num - 2;
+
+  if(index >= 0 && index < jornades.length){
+    jornades.splice(index,1);
+    localStorage.setItem("jornades", JSON.stringify(jornades));
+    mostrarJornades();
+  } else {
+    alert("Número incorrecte");
+  }
+}
+
+function resetJornades(){
+  localStorage.removeItem("jornades");
+  mostrarJornades();
+}
+
+mostrarJornades();
+</script>
+
+function formatJornada(text){
+
+if(l.toLowerCase().includes("classif")){
+  html += "<h3>📊 Classificació</h3>";
+
+  let classText = lines.slice(i + 1).join("\n");
+  html += formatClassificacio(classText);
+
+  break;
+}val ja me ho pots fer
+
+ 
+}
+function formatClassificacio(text){
+
+function formatClassificacio(text){
+
+  let lines = text.split("\n");
+  let equips = [];
+
+  for(let l of lines){
+    l = l.trim();
+    if(l === "") continue;
+
+    let p = l.split(/\s+/);
+    if(p.length < 7) continue;
+
+    let equip = p[0];
+    let pj = parseInt(p[1]);
+    let pg = parseInt(p[2]);
+    let pe = parseInt(p[3]);
+    let pp = parseInt(p[4]);
+    let gf = parseInt(p[5]);
+    let gc = parseInt(p[6]);
+
+    // 🔥 punts automàtics (3-1-0)
+    let pts = (pg * 3) + pe;
+
+    equips.push({equip, pj, pg, pe, pp, gf, gc, pts});
+  }
+
+  // 🔥 ordenar: punts + diferència de gols
+  equips.sort((a, b) =>
+    (b.pts - a.pts) || ((b.gf - b.gc) - (a.gf - a.gc))
+  );
+
+  let html = "<table style='border-collapse:collapse;width:100%;text-align:center;font-family:Arial'>";
+  html += `
+    <tr style="background:#222;color:white">
+      <th>Pos</th><th>Equip</th><th>PJ</th><th>PG</th><th>PE</th>
+      <th>PP</th><th>GF</th><th>GC</th><th>Pts</th>
+    </tr>
+  `;
+
+  for(let i = 0; i < equips.length; i++){
+
+    let e = equips[i];
+
+    let style = e.equip.toLowerCase().includes("valls")
+      ? "background:#fff3a0;font-weight:bold"
+      : "";
+
+    html += `<tr style="${style}">
+      <td>${i+1}</td>
+      <td>${e.equip}</td>
+      <td>${e.pj}</td>
+      <td>${e.pg}</td>
+      <td>${e.pe}</td>
+      <td>${e.pp}</td>
+      <td>${e.gf}</td>
+      <td>${e.gc}</td>
+      <td><b>${e.pts}</b></td>
+    </tr>`;
+  }
+
+  html += "</table>";
+  return html;
+
+}
+function resetJornades(){
+  localStorage.removeItem("jornades");
+  mostrarJornades();
+  alert("Jornades esborrades ✔");
+}
+
+</body>
+</html>
+
